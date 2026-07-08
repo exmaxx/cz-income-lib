@@ -54,9 +54,12 @@ class GrossIncomeCalculator {
    * @param expensesWrapper - Either a fixed amount or a flat-rate percentage
    * @returns The gross income, which is always zero or positive.
    */
+
+  // TODO: Rename to yearly!
+  // TODO: How to export comments to d.ts?
   calculate(netIncome: number, expensesWrapper: ExpensesWrapper): number {
-    if (!this.isNetIncomeValid(netIncome)) {
-      return expensesWrapper.getRealExpenses()
+    if (!this.isNetIncomeValid(netIncome, expensesWrapper)) {
+      return 0
     }
 
     const thresholdSets = this.getThresholdSets()
@@ -129,16 +132,19 @@ class GrossIncomeCalculator {
   }
 
   /**
-   * Checks whether net income is large enough to cover the minimal health and social insurance.
+   * Checks whether net income is large enough to cover the minimal health and social insurance
+   * and the real expenses.
    *
-   * The smallest possible net income is -minDeductions. This is the case when the gross income is zero,
-   * and you have to pay the minimal health and social insurance. Anything below this is not possible.
+   * The smallest possible net income is -(minDeductions + realExpenses). This is the case when
+   * the gross income is zero, and you have to pay the minimal health and social insurance on top
+   * of the expenses. Anything below this is not possible.
    *
    * @param netIncome
+   * @param expensesWrapper
    * @private
    */
-  private isNetIncomeValid(netIncome: number) {
-    return netIncome >= -this.minDeductions
+  private isNetIncomeValid(netIncome: number, expensesWrapper: ExpensesWrapper) {
+    return netIncome >= -(this.minDeductions + expensesWrapper.getRealExpenses())
   }
 
   /**

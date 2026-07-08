@@ -50,11 +50,11 @@ export function calculateFreelancerNetIncome(
 }
 
 function wrapExpenses(expenses: Expenses) {
-  if (expenses.percentage) {
+  if (expenses.percentage !== undefined) {
     return new PercentageExpensesWrapper(expenses.percentage)
   }
 
-  if (expenses.amount) {
+  if (expenses.amount !== undefined) {
     return new FixedExpensesWrapper(expenses.amount)
   }
 

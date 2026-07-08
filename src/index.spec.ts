@@ -48,6 +48,11 @@ describe('exported functions', () => {
         )
       })
 
+      it('accepts zero expenses', () => {
+        expect(() => calculateFreelancerNetIncome(grossIncome, { amount: 0 }, freelancerRates)).not.toThrow()
+        expect(() => calculateFreelancerNetIncome(grossIncome, { percentage: 0 }, freelancerRates)).not.toThrow()
+      })
+
       it('runs well', () => {
         // Arrange
         const expectedNetIncomeResults: NetIncomeResults = {

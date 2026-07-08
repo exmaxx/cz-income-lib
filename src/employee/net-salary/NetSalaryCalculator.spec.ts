@@ -106,7 +106,7 @@ describe('Employee - Net Income', () => {
       const expected = {
         social: {
           employee: 149840,
-          employer: 892800,
+          employer: 523384,
         },
       }
 

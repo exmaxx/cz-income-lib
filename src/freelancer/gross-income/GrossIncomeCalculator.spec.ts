@@ -180,9 +180,23 @@ describe('expenses as real amount', () => {
     it('still returns 0 for a net income below minimal deductions', () => {
       const fixedExpensesWrapperZero = new FixedExpensesWrapper(0)
       expect(grossCalculator.calculate(-minDeductions - 1, fixedExpensesWrapperZero)).toEqual(0)
+    })
 
+    it('finds the gross income for a net income between -(minimal deductions + expenses) and -minimal deductions', () => {
+      const expensesAmount = 500000
+      const fixedExpensesWrapper = new FixedExpensesWrapper(expensesAmount)
+
+      // the expenses eat up part of the gross income, so the net income can go below -minDeductions
+      expect(grossCalculator.calculate(-minDeductions - 1, fixedExpensesWrapper)).toEqual(expensesAmount - 1)
+
+      const grossIncome = 300000
+      const { netIncome } = netCalculator.calculate(grossIncome, fixedExpensesWrapper, { isRoundingEnabled: false })
+      expect(grossCalculator.calculate(netIncome, fixedExpensesWrapper)).toBeCloseTo(grossIncome, 5)
+    })
+
+    it('returns 0 for a net income below -(minimal deductions + expenses)', () => {
       const fixedExpensesWrapper = new FixedExpensesWrapper(500000)
-      expect(grossCalculator.calculate(-minDeductions - 1, fixedExpensesWrapper)).toEqual(500000)
+      expect(grossCalculator.calculate(-minDeductions - 500000 - 1, fixedExpensesWrapper)).toEqual(0)
     })
   })
 })

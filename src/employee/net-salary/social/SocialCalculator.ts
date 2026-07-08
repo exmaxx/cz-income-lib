@@ -7,7 +7,8 @@ export default class SocialCalculator {
   /**
    * Calculate the social insurance contributions.
    *
-   * Important: When the salary is higher than the maximum base, the rate is 0.
+   * Important: When the salary is higher than the maximum base, both the employee and employer
+   * contributions are calculated from the maximum base only.
    *
    * @param salary
    * @param options
@@ -18,7 +19,7 @@ export default class SocialCalculator {
     const base = Math.min(salary, maxBase)
 
     const socialEmployee = base * employeeRate
-    const socialEmployer = salary * employerRate
+    const socialEmployer = base * employerRate
 
     return {
       employee: maybeToCeil(socialEmployee, isRoundingEnabled),
